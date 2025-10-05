@@ -1,0 +1,50 @@
+# Bot Telegram pou poste otomatikman 3 fwa pa jou sou kanal @konyen1
+# Egzekite ak: python bot_auto_post.py
+# Asire ou enstale sa yo:
+# pip install python-telegram-bot==13.15 schedule
+
+import os
+import time
+import schedule
+from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
+
+# ---------------- CONFIG ----------------
+BOT_TOKEN = 8312270019:AAFRwiOQPFvimN9k9IWmOO6Y_WAZ8xpng7k  
+CHANNEL_ID = "@konyen1"  
+
+IMAGE_PATH = "/mnt/data/550484972_785382567673428_4021515826121591083_n.jpg"
+VIDEO_URL = "https://www.revenuecpmgate.com/g3x0wf1j41?key=a64f50524155bb4f16e64e80f15b617e"
+CAPTION = "Gen yon lot zen wi, Video disponib sou link sa"
+
+# ---------------- FONKSYON ----------------
+def poste_photo():
+    """Fonksyon pou poste foto + bouton sou kanal Telegram."""
+    bot = Bot(token=BOT_TOKEN)
+    bouton = InlineKeyboardMarkup(
+        [[InlineKeyboardButton("🎥 Gade videyo a", url=VIDEO_URL)]]
+    )
+
+    try:
+        with open(IMAGE_PATH, "rb") as img:
+            bot.send_photo(
+                chat_id=CHANNEL_ID,
+                photo=img,
+                caption=CAPTION,
+                reply_markup=bouton
+            )
+        print("✅ [POST DONE] Mesaj la voye sou @konyen1")
+    except Exception as e:
+        print("❌ Erè pandan voye mesaj la:", e)
+
+# ---------------- SCHEDULE ----------------
+# Poste chak jou a 7:00 AM, 3:00 PM, 9:00 PM
+schedule.every().day.at("07:00").do(poste_photo)
+schedule.every().day.at("15:00").do(poste_photo)
+schedule.every().day.at("21:00").do(poste_photo)
+
+print("🤖 Bot la ap mache... Li ap poste a 7 AM, 3 PM, ak 9 PM chak jou.")
+
+# ---------------- LOOP ----------------
+while True:
+    schedule.run_pending()
+    time.sleep(60)
